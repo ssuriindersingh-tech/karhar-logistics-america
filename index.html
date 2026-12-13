@@ -1,517 +1,355 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Karhar Logistics - Professional truck dispatch support, freight coordination and transportation services across USA and Canada.">
-  <meta name="theme-color" content="#31090D">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karhar Logistics | Truck Dispatch USA &amp; Canada</title>
+<meta name="claude:search" content="Marketing site for Karhar Logistics, a truck dispatch service for owner-operators and small fleets in the USA and Canada. Visitors read about load finding, rate negotiation, booking and paperwork, then send a dispatch inquiry. Styled like highway signage in maroon and amber. Similar to a freight dispatcher landing page.">
+<meta name="description" content="Karhar Logistics: professional truck dispatch support for owner-operators and trucking companies across the USA and Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f4; --surface:#ffffff; --ink:#1d1415; --muted:#5d5153; --line:#ddd4d5;
+  --brand:#31090d; --brand-ink:#ffffff; --amber:#f2b705; --amber-ink:#2a1a00; --focus:#0b57d0;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#150a0b;--surface:#220f11;--ink:#f3ebec;--muted:#b9a9ab;--line:#442a2d;--brand:#31090d;--focus:#8ab4ff}
+}
+:root[data-theme="dark"]{--bg:#150a0b;--surface:#220f11;--ink:#f3ebec;--muted:#b9a9ab;--line:#442a2d;--brand:#31090d;--focus:#8ab4ff}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2rem,4.5vw,3rem)}
+h3{font-size:1.5rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.lede{color:var(--muted);max-width:60ch;margin-top:14px}
 
-  <title>Karhar Logistics | Truck Dispatch USA & Canada</title>
+header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-weight:700;font-size:1.6rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{background:var(--amber);color:var(--amber-ink);width:34px;height:34px;display:grid;place-items:center;border-radius:6px;font-size:1.3rem}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:.98rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--amber)}
+.menu{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:8px 14px;font:600 .95rem var(--body);cursor:pointer}
+.btn{display:inline-block;background:var(--amber);color:var(--amber-ink);font:600 1.05rem var(--body);padding:14px 26px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+/* hero */
+.hero{background:var(--brand);color:#fff;padding:72px 0 0;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);text-transform:uppercase}
+.hero h1 span{display:block;color:var(--amber)}
+.hero p.sub{font-size:1.2rem;max-width:46ch;margin:22px 0 30px;color:#eadada}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.ticket{background:var(--surface);color:var(--ink);border-radius:10px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.35);border-top:8px solid var(--amber)}
+.ticket small{color:var(--muted);display:block;font-size:.85rem}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:1rem}
+.ticket .row:last-of-type{border-bottom:0}
+.ticket .row b{font-family:var(--head);font-size:1.3rem}
+.ticket .tag{display:inline-block;background:var(--brand);color:#fff;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.lane{height:26px;margin-top:64px;background:#1b1b1d;position:relative}
+.lane::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--amber) 0 44px,transparent 44px 88px);animation:drive 2.4s linear infinite}
+@keyframes drive{to{background-position:-88px 0}}
 
-  <link rel="stylesheet" href="style.css">
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.checks{list-style:none;padding:0;margin:26px 0 30px}
+.checks li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative;font-weight:600}
+.checks li::before{content:"";position:absolute;left:4px;top:18px;width:14px;height:8px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
+
+/* services */
+.services{background:var(--surface);border-block:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:40px}
+.svc article{padding:26px 0;border-top:3px solid var(--brand)}
+.svc h3{margin-bottom:8px}
+.svc p{color:var(--muted)}
+
+/* equipment */
+.equip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.equip div{background:var(--brand);color:#fff;border-radius:8px;padding:22px;border-left:8px solid var(--amber)}
+.equip h3{font-size:1.7rem}
+.equip p{color:#e1cfd0;font-size:.97rem;margin-top:4px}
+
+/* process */
+.process{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:22px;border-top:4px dashed var(--amber)}
+.steps li{text-align:center;padding:0 10px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font:700 1.4rem var(--head);border:4px solid var(--surface);position:relative}
+.steps p{font-size:.97rem;color:var(--muted);margin-top:6px}
+.note{margin-top:30px;font-size:.9rem;color:var(--muted);text-align:center}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px}
+.why h3{border-top:3px solid var(--amber);padding-top:14px;margin-bottom:8px}
+.why p{color:var(--muted)}
+
+/* contact */
+.contact{background:var(--brand);color:#fff}
+.contact .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.contact .lede{color:#e1cfd0}
+.facts{margin:28px 0 0;padding:0;list-style:none}
+.facts li{padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}
+.facts span{display:block;font-size:.88rem;color:#e1cfd0}
+form{background:var(--surface);color:var(--ink);padding:28px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:12px;width:100%}
+textarea{min-height:100px;resize:vertical}
+form .btn{justify-self:start}
+#status{grid-column:1/-1;font-size:.95rem;color:var(--muted)}
+footer{background:#1b0507;color:#cdb9bb;padding:34px 0 40px;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ===== animations ===== */
+@keyframes up{from{opacity:0;transform:translateY(46px)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(100px) rotate(6deg)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-24px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,183,5,.8)}100%{box-shadow:0 0 0 10px rgba(242,183,5,0)}}
+@keyframes cross{from{left:-180px}to{left:100%}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(var(--sp,0));z-index:40}
+.hero h1 b{display:block;font-weight:700;animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{animation:up .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero p.sub{animation:up .8s .5s both}
+.hero .cta{animation:up .8s .65s both}
+.hero h1{translate:0 calc(var(--hp,0)*40px)}
+.ticket{animation:slideIn 1s .3s cubic-bezier(.2,.7,.2,1) both;translate:0 calc(var(--hp,0)*-50px);rotate:calc(var(--hp,0)*-4deg)}
+.ticket .row{animation:rowIn .5s calc(.9s + var(--k,0)*.15s) both}
+.ticket .row:nth-of-type(2){--k:1}.ticket .row:nth-of-type(3){--k:2}.ticket .row:nth-of-type(4){--k:3}.ticket .row:nth-of-type(5){--k:4}
+.ticket .tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:8px;animation:pulse 1.4s infinite}
+.lane{margin-top:100px}
+.truck{position:absolute;bottom:6px;width:150px;height:62px;animation:cross 9s linear infinite,bob .35s ease-in-out infinite alternate;z-index:2}
+.ticker{background:var(--amber);color:var(--amber-ink);overflow:hidden;white-space:nowrap;padding:14px 0;font:700 1.7rem var(--head);text-transform:uppercase;letter-spacing:.04em}
+.ticker .tk{display:inline-block;animation:tick 26s linear infinite}
+.ticker span{display:inline-block}
+.js [data-r]{opacity:0;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms);transform:translateY(44px)}
+.js [data-r="l"]{transform:translateX(-70px)}
+.js [data-r="r"]{transform:translateX(70px)}
+.js [data-r="z"]{transform:scale(.85) translateY(20px)}
+.js [data-r].in{opacity:1;transform:none}
+.svc article{position:relative}
+.svc article::after{content:"";position:absolute;left:0;top:-3px;height:3px;width:0;background:var(--amber);transition:width 1s .35s ease}
+.svc article.in::after{width:100%}
+.equip div{transition:filter .2s}
+.equip div:hover{filter:brightness(1.25)}
+.steps::after{content:"";position:absolute;left:10%;top:22px;height:4px;width:calc(80%*var(--pf,0));background:var(--brand);z-index:1}
+.steps li{z-index:2}
+.steps li.on::before{background:var(--amber);color:var(--amber-ink);transform:scale(1.15);transition:transform .3s,background .3s}
+.ptruck{position:absolute;top:-14px;left:calc(10% + 80%*var(--pf,0));width:78px;height:32px;transform:translateX(-50%);z-index:3}
+@media (max-width:860px){.ptruck,.steps::after{display:none}.truck{width:110px;height:46px}.lane{margin-top:60px}}
+
+@media (max-width:860px){
+  section{padding:56px 0}
+  .menu{display:block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));background:var(--brand);flex-direction:column;gap:0;padding:8px 20px 18px}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+  .hero .grid,.about,.contact .grid,.svc,.why{grid-template-columns:1fr}
+  .equip{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:26px;text-align:left}
+  .steps::before{display:none}
+  .steps li{display:grid;grid-template-columns:46px 1fr;gap:0 16px;text-align:left}
+  .steps li::before{grid-row:1/3;margin:0}
+  form{grid-template-columns:1fr}
+}
+@media (max-width:480px){.equip{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none}.truck{left:60%}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
-
 <body>
-
-<header class="header">
-  <div class="container nav">
-
-    <a href="#home" class="logo">
-      <span class="logo-mark">K</span>
-      <span class="logo-name">KARHAR<small>LOGISTICS</small></span>
-    </a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
-
-    <nav id="navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#services">Services</a>
-      <a href="#equipment">Equipment</a>
-      <a href="#journey">Our Process</a>
-      <a href="#contact" class="nav-cta">Get A Quote</a>
+<div class="bar" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tk" viewBox="0 0 120 50"><rect x="1" y="4" width="80" height="32" rx="3" fill="#fff" stroke="#31090d" stroke-width="1.5"/><rect x="1.7" y="26" width="78.6" height="6" fill="#f2b705"/><text x="10" y="21" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="11" fill="#31090d">KARHAR</text><path d="M84 12h17l11 13v11H84z" fill="#f2b705" stroke="#31090d" stroke-width="1.5"/><path d="M90 16h9l6 8H90z" fill="#bcd7e8"/><rect x="1" y="36" width="116" height="4" fill="#31090d"/><g fill="#111" stroke="#888" stroke-width="2"><circle cx="18" cy="42" r="6"/><circle cx="32" cy="42" r="6"/><circle cx="94" cy="42" r="6"/><circle cx="108" cy="42" r="6"/></g></symbol></svg>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home"><b>K</b>Karhar Logistics</a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav aria-label="Main">
+      <ul id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#equipment">Equipment</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Get a quote</a></li>
+      </ul>
     </nav>
-
   </div>
 </header>
 
-<main>
-
-<!-- HERO SECTION -->
-
-<section class="hero" id="home">
-
-  <div class="hero-overlay"></div>
-
-  <div class="container hero-content">
-
-    <div class="hero-text">
-
-      <p class="eyebrow">USA & CANADA TRUCK DISPATCH SERVICES</p>
-
-      <h1>
-        MOVING FREIGHT.<br>
-        <span>BUILDING TRUST.</span>
-      </h1>
-
-      <p class="hero-description">
-        Professional truck dispatch support for owner-operators
-        and trucking companies. We help coordinate loads,
-        negotiate rates and simplify your freight operations.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#contact" class="btn">GET DISPATCH SUPPORT →</a>
-        <a href="#services" class="btn-secondary">EXPLORE SERVICES</a>
+<main id="home">
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1><b>Moving freight.</b><span>Building trust.</span></h1>
+      <p class="sub">Truck dispatch for owner-operators and trucking companies in the USA and Canada. We find the loads, handle the calls and keep the paperwork moving, so you can keep driving.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get dispatch support</a>
+        <a class="btn ghost" href="#services">See our services</a>
       </div>
-
-      <div class="hero-location">
-        <span>USA 🇺🇸</span>
-        <span class="gold-divider">|</span>
-        <span>CANADA 🇨🇦</span>
-      </div>
-
     </div>
-
-    <!-- ANIMATED TRUCK -->
-
-    <div class="truck-scene">
-
-      <div class="road-label">FREIGHT ON THE MOVE</div>
-
-      <div class="highway">
-
-        <div class="road-lines"></div>
-
-        <div class="moving-truck">
-          <span>🚛</span>
-        </div>
-
-      </div>
-
-      <div class="route-labels">
-        <span>ORIGIN</span>
-        <span>DESTINATION</span>
-      </div>
-
-    </div>
-
+    <aside class="ticket" aria-label="Example of a dispatch ticket">
+      <span class="tag">Sample dispatch ticket</span>
+      <div class="row"><span>Equipment</span><b>Dry van</b></div>
+      <div class="row"><span>Lane</span><b>Origin → Destination</b></div>
+      <div class="row"><span>Rate confirmation</span><b>Coordinated</b></div>
+      <div class="row"><span>Pickup and delivery</span><b>Updates shared</b></div>
+      <div class="row"><span>BOL and POD</span><b>Collected</b></div>
+      <small>Illustration only. Not a live load.</small>
+    </aside>
   </div>
+  <div class="lane" aria-hidden="true"><svg class="truck"><use href="#tk"/></svg></div>
+</div>
 
-  <div class="hero-bottom-line"></div>
+<div class="ticker" aria-hidden="true"><div class="tk"><span>Dry van ◆ Reefer ◆ Flatbed ◆ Step deck ◆ Power only ◆ Box truck ◆ USA ◆ Canada ◆ </span><span>Dry van ◆ Reefer ◆ Flatbed ◆ Step deck ◆ Power only ◆ Box truck ◆ USA ◆ Canada ◆ </span></div></div>
 
-</section>
-
-<!-- HIGHLIGHTS -->
-
-<section class="stats">
-  <div class="container stats-grid">
-
-    <div class="stat-item">
-      <h3>USA</h3>
-      <p>Dispatch Support</p>
-    </div>
-
-    <div class="stat-item">
-      <h3>CANADA</h3>
-      <p>Dispatch Support</p>
-    </div>
-
-    <div class="stat-item">
-      <h3>FREIGHT</h3>
-      <p>Load Coordination</p>
-    </div>
-
-    <div class="stat-item">
-      <h3>CARRIERS</h3>
-      <p>Dedicated Support</p>
-    </div>
-
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>Your business. Our dispatch support.</h2>
+    <p class="lede">Karhar Logistics supports owner-operators and trucking companies with dispatch across the United States and Canada. From load coordination to broker communication, we take on the daily dispatch work so carriers stay focused on the road.</p>
   </div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="section about" id="about">
-
-  <div class="container two-column">
-
-    <div class="about-image">
-      <div class="image-caption">
-        <span>THE ROAD TO BETTER LOGISTICS</span>
-      </div>
-    </div>
-
-    <div class="about-content">
-
-      <p class="eyebrow">ABOUT KARHAR LOGISTICS</p>
-
-      <h2>
-        YOUR BUSINESS.<br>
-        <span>OUR DISPATCH SUPPORT.</span>
-      </h2>
-
-      <p>
-        Karhar Logistics focuses on supporting owner-operators
-        and trucking companies with professional dispatch
-        assistance across the United States and Canada.
-      </p>
-
-      <p>
-        From load coordination to broker communication,
-        our goal is to simplify everyday dispatch operations
-        and help carriers stay focused on the road.
-      </p>
-
-      <div class="check-list">
-        <p>✓ Professional dispatch assistance</p>
-        <p>✓ Freight and load coordination</p>
-        <p>✓ USA and Canada market support</p>
-        <p>✓ Clear business communication</p>
-      </div>
-
-      <a href="#contact" class="btn">WORK WITH US →</a>
-
-    </div>
-
+  <div>
+    <ul class="checks">
+      <li>Professional dispatch assistance</li>
+      <li>Freight and load coordination</li>
+      <li>USA and Canada market support</li>
+      <li>Clear business communication</li>
+    </ul>
+    <a class="btn" href="#contact">Work with us</a>
   </div>
+</div></section>
 
-</section>
-
-<!-- SERVICES -->
-
-<section class="section services" id="services">
-
-  <div class="container">
-
-    <div class="section-title">
-      <p class="eyebrow">WHAT WE DO</p>
-      <h2>OUR DISPATCH SERVICES</h2>
-      <p>Reliable support for your everyday trucking operations.</p>
-    </div>
-
-    <div class="cards">
-
-      <article class="card">
-        <div class="card-icon">🚛</div>
-        <h3>Load Finding</h3>
-        <p>Identify suitable freight opportunities based on equipment, preferred lanes and carrier requirements.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">🤝</div>
-        <h3>Rate Negotiation</h3>
-        <p>Assistance with rate discussions and evaluating load booking opportunities.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">📋</div>
-        <h3>Load Booking</h3>
-        <p>Coordination of load bookings, rate confirmations and dispatch details.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">📍</div>
-        <h3>Load Tracking</h3>
-        <p>Shipment communication and coordination of pickup and delivery updates.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">📞</div>
-        <h3>Broker Communication</h3>
-        <p>Professional communication support with freight brokers and relevant parties.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">📑</div>
-        <h3>Documentation</h3>
-        <p>Assistance coordinating rate confirmations, bills of lading and proof of delivery.</p>
-      </article>
-
-    </div>
-
+<section id="services" class="services"><div class="wrap">
+  <h2>What we handle for you</h2>
+  <p class="lede">Support for the everyday work of running a truck.</p>
+  <div class="svc">
+    <article><h3>Load finding</h3><p>We look for freight that fits your equipment, preferred lanes and requirements.</p></article>
+    <article><h3>Rate negotiation</h3><p>Help with rate discussions and with judging whether a load is worth booking.</p></article>
+    <article><h3>Load booking</h3><p>We coordinate bookings, rate confirmations and dispatch details.</p></article>
+    <article><h3>Load tracking</h3><p>We coordinate pickup and delivery updates with everyone involved.</p></article>
+    <article><h3>Broker communication</h3><p>Professional communication with freight brokers and other parties.</p></article>
+    <article><h3>Documentation</h3><p>We help coordinate rate confirmations, bills of lading and proof of delivery.</p></article>
   </div>
+</div></section>
 
-</section>
-
-<!-- EQUIPMENT -->
-
-<section class="section equipment" id="equipment">
-
-  <div class="container">
-
-    <div class="section-title">
-      <p class="eyebrow">OUR EQUIPMENT</p>
-      <h2>EQUIPMENT WE SUPPORT</h2>
-      <p>Dispatch coordination for different types of trucking equipment.</p>
-    </div>
-
-    <div class="equipment-grid">
-
-      <div class="equipment-card">
-        <span>🚛</span>
-        <h3>Dry Van</h3>
-      </div>
-
-      <div class="equipment-card">
-        <span>❄️</span>
-        <h3>Reefer</h3>
-      </div>
-
-      <div class="equipment-card">
-        <span>🚚</span>
-        <h3>Flatbed</h3>
-      </div>
-
-      <div class="equipment-card">
-        <span>🏗️</span>
-        <h3>Step Deck</h3>
-      </div>
-
-      <div class="equipment-card">
-        <span>🚛</span>
-        <h3>Power Only</h3>
-      </div>
-
-      <div class="equipment-card">
-        <span>📦</span>
-        <h3>Box Truck</h3>
-      </div>
-
-    </div>
-
+<section id="equipment"><div class="wrap">
+  <h2>Equipment we dispatch</h2>
+  <p class="lede">Dispatch support for these trailer and truck types.</p>
+  <div class="equip">
+    <div><h3>Dry van</h3><p>General freight</p></div>
+    <div><h3>Reefer</h3><p>Temperature-controlled freight</p></div>
+    <div><h3>Flatbed</h3><p>Open-deck freight</p></div>
+    <div><h3>Step deck</h3><p>Taller and heavier freight</p></div>
+    <div><h3>Power only</h3><p>Tractor pulling a customer trailer</p></div>
+    <div><h3>Box truck</h3><p>Smaller straight-truck loads</p></div>
   </div>
+</div></section>
 
-</section>
+<section id="process" class="process"><div class="wrap">
+  <h2>From booking to delivery</h2>
+  <p class="lede">Every load follows the same five stops.</p>
+  <ol class="steps">
+    <svg class="ptruck" aria-hidden="true"><use href="#tk"/></svg>
+    <li><h3>Booking</h3><p>Load requirements received and booking coordinated.</p></li>
+    <li><h3>Pickup</h3><p>Truck arrives at the shipper and freight is loaded.</p></li>
+    <li><h3>In transit</h3><p>Freight moves to its destination with updates shared.</p></li>
+    <li><h3>Delivery</h3><p>Freight reaches the receiver and delivery is coordinated.</p></li>
+    <li><h3>Completed</h3><p>Delivery confirmation and POD paperwork coordinated.</p></li>
+  </ol>
+  <p class="note">Illustration of our workflow. This is not live shipment tracking.</p>
+</div></section>
 
-<!-- BOOKING TO DELIVERY -->
-
-<section class="section journey-section" id="journey">
-
-  <div class="container">
-
-    <div class="section-title">
-      <p class="eyebrow">OUR WORKFLOW</p>
-      <h2>FROM BOOKING TO DELIVERY</h2>
-      <p>Every shipment follows a coordinated journey from pickup to final delivery.</p>
-    </div>
-
-    <div class="journey-road">
-
-      <div class="journey-progress"></div>
-
-      <div class="journey-truck">🚛</div>
-
-    </div>
-
-    <div class="journey-grid">
-
-      <article class="journey-step active">
-        <div class="step-icon">📝</div>
-        <span>STEP 01</span>
-        <h3>Booking</h3>
-        <p>Load requirements received and booking coordinated.</p>
-      </article>
-
-      <article class="journey-step">
-        <div class="step-icon">📦</div>
-        <span>STEP 02</span>
-        <h3>Pickup</h3>
-        <p>Truck arrives at the pickup location and freight is collected.</p>
-      </article>
-
-      <article class="journey-step">
-        <div class="step-icon">🚛</div>
-        <span>STEP 03</span>
-        <h3>In Transit</h3>
-        <p>Freight travels towards its destination with shipment coordination.</p>
-      </article>
-
-      <article class="journey-step">
-        <div class="step-icon">📍</div>
-        <span>STEP 04</span>
-        <h3>Delivery</h3>
-        <p>Freight reaches its destination and delivery is coordinated.</p>
-      </article>
-
-      <article class="journey-step">
-        <div class="step-icon">🏆</div>
-        <span>STEP 05</span>
-        <h3>Completed</h3>
-        <p>Delivery confirmation and POD documentation coordinated.</p>
-      </article>
-
-    </div>
-
-    <p class="journey-note">
-      Illustrative workflow animation. This is not live shipment tracking.
-    </p>
-
+<section id="why"><div class="wrap">
+  <h2>Built around your business</h2>
+  <div class="why">
+    <div><h3>North American focus</h3><p>Dispatch support for carriers running in the USA and Canada.</p></div>
+    <div><h3>Professional support</h3><p>Clear communication and coordination through every step of dispatch.</p></div>
+    <div><h3>Carrier focused</h3><p>Support that follows your equipment, your lanes and how you operate.</p></div>
   </div>
+</div></section>
 
-</section>
-
-<!-- WHY CHOOSE US -->
-
-<section class="section why-us">
-
-  <div class="container">
-
-    <div class="section-title">
-      <p class="eyebrow">WHY KARHAR LOGISTICS</p>
-      <h2>BUILT AROUND YOUR BUSINESS</h2>
-    </div>
-
-    <div class="why-grid">
-
-      <div class="why-item">
-        <span>🌎</span>
-        <h3>North American Focus</h3>
-        <p>Dispatch support for carriers operating in USA and Canada markets.</p>
-      </div>
-
-      <div class="why-item">
-        <span>🤝</span>
-        <h3>Professional Support</h3>
-        <p>Clear communication and coordination throughout the dispatch process.</p>
-      </div>
-
-      <div class="why-item">
-        <span>📈</span>
-        <h3>Carrier Focused</h3>
-        <p>Support aligned with your equipment, preferred lanes and operating needs.</p>
-      </div>
-
-    </div>
-
+<section id="contact" class="contact"><div class="wrap grid">
+  <div>
+    <h2>Tell us what you haul.</h2>
+    <p class="lede">Owner-operator or fleet, send your details and we will talk through your dispatch needs.</p>
+    <ul class="facts">
+      <li><span>Email</span><a id="mail" href="#">YOUR_EMAIL@example.com</a></li>
+      <li><span>Service area</span>United States and Canada</li>
+      <li><span>Business</span>Truck dispatch and freight coordination</li>
+    </ul>
   </div>
-
-</section>
-
-<!-- CTA -->
-
-<section class="cta">
-
-  <div class="container">
-
-    <p class="eyebrow">LET'S MOVE FORWARD</p>
-
-    <h2>READY TO KEEP YOUR TRUCKS MOVING?</h2>
-
-    <p>Let's discuss your dispatch requirements and business goals.</p>
-
-    <a href="#contact" class="btn">GET STARTED TODAY →</a>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="section contact" id="contact">
-
-  <div class="container contact-grid">
-
-    <div class="contact-info">
-
-      <p class="eyebrow">CONTACT KARHAR LOGISTICS</p>
-
-      <h2>LET'S TALK ABOUT YOUR DISPATCH NEEDS.</h2>
-
-      <p>
-        Are you an owner-operator or trucking company
-        looking for dispatch support?
-        Send us your details to discuss your requirements.
-      </p>
-
-      <div class="contact-detail">
-        <strong>EMAIL</strong>
-        <span>YOUR_EMAIL@example.com</span>
-      </div>
-
-      <div class="contact-detail">
-        <strong>SERVICE AREA</strong>
-        <span>United States & Canada</span>
-      </div>
-
-      <div class="contact-detail">
-        <strong>BUSINESS</strong>
-        <span>Truck Dispatch & Freight Coordination</span>
-      </div>
-
-    </div>
-
-    <form id="contactForm" action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
-
-      <h3>REQUEST DISPATCH SERVICES</h3>
-
-      <input type="hidden" name="_subject" value="New Karhar Logistics Inquiry">
-
-      <input type="text" name="name" placeholder="Full Name" required>
-
-      <input type="email" name="email" placeholder="Business Email" required>
-
-      <input type="tel" name="phone" placeholder="Phone / WhatsApp Number" required>
-
-      <select name="country" required>
-        <option value="">Select Country</option>
-        <option value="USA">United States</option>
-        <option value="Canada">Canada</option>
-      </select>
-
-      <select name="equipment" required>
-        <option value="">Select Equipment Type</option>
-        <option>Dry Van</option>
-        <option>Reefer</option>
-        <option>Flatbed</option>
-        <option>Step Deck</option>
-        <option>Power Only</option>
-        <option>Box Truck</option>
-        <option>Other</option>
-      </select>
-
-      <input type="number" name="trucks" min="1" placeholder="Number of Trucks">
-
-      <textarea name="message" placeholder="Tell us about your requirements"></textarea>
-
-      <button type="submit" class="btn">SUBMIT INQUIRY →</button>
-
-    </form>
-
-  </div>
-
-</section>
-
+  <form id="f" novalidate>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Company<input name="company" autocomplete="organization"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Country<select name="country"><option>United States</option><option>Canada</option></select></label>
+    <label>Equipment type<select name="equipment"><option>Dry van</option><option>Reefer</option><option>Flatbed</option><option>Step deck</option><option>Power only</option><option>Box truck</option><option>Other</option></select></label>
+    <label class="full">Preferred lanes or notes<textarea name="notes"></textarea></label>
+    <button class="btn" type="submit">Send inquiry</button>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
 </main>
 
-<!-- FOOTER -->
+<footer><div class="wrap">
+  <span><strong>Karhar Logistics</strong> · Professional truck dispatch support, USA and Canada</span>
+  <span>© <span id="yr">2026</span> Karhar Logistics. All rights reserved.</span>
+</div></footer>
 
-<footer>
-
-  <div class="container footer">
-
-    <div>
-      <a href="#home" class="logo">
-        KARHAR <span>LOGISTICS</span>
-      </a>
-      <p>Professional Truck Dispatch Support | USA & Canada</p>
-    </div>
-
-    <div class="footer-right">
-      <p>© <span id="year"></span> Karhar Logistics.</p>
-      <p>All Rights Reserved.</p>
-    </div>
-
-  </div>
-
-</footer>
-
-<script src="script.js"></script>
-
+<script>
+// Change this to your real business email.
+var EMAIL="YOUR_EMAIL@example.com";
+var m=document.getElementById("mail");m.textContent=EMAIL;m.href="mailto:"+EMAIL;
+document.getElementById("yr").textContent=new Date().getFullYear();
+(function(){
+  function tag(q,k){document.querySelectorAll(q).forEach(function(el,i){el.setAttribute("data-r",k||"u");el.style.setProperty("--i",i%6)})}
+  tag(".about>div:first-child","l");tag(".about>div:last-child","r");tag(".checks li","l");
+  tag("section:not(#about):not(#contact) h2");tag("section:not(#about) .lede");
+  tag(".svc article");tag(".equip div","z");tag(".steps li");tag(".note");tag(".why>div");
+  tag(".contact .grid>div:first-child","l");tag("form","r");
+  var els=document.querySelectorAll("[data-r]");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15,rootMargin:"0px 0px -8% 0px"});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add("in")})}
+  var h=document.documentElement,steps=document.querySelector(".steps"),lis=steps.querySelectorAll("li"),busy=0;
+  function onS(){
+    busy=0;
+    var sc=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-innerHeight;
+    h.style.setProperty("--sp",max>0?sc/max:0);
+    h.style.setProperty("--hp",Math.min(sc/innerHeight,1));
+    var r=steps.getBoundingClientRect(),pf=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.5)));
+    steps.style.setProperty("--pf",pf);
+    lis.forEach(function(li,i){li.classList.toggle("on",pf>0&&pf>=i/4-.001)});
+  }
+  addEventListener("scroll",function(){if(!busy){busy=1;requestAnimationFrame(onS)}},{passive:true});
+  onS();
+})();
+var btn=document.querySelector(".menu"),ul=document.getElementById("links");
+btn.addEventListener("click",function(){var o=ul.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
+ul.addEventListener("click",function(e){if(e.target.tagName==="A"){ul.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
+document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=e.target,s=document.getElementById("status");
+  if(!f.name.value.trim()||!f.phone.value.trim()||!f.email.value.trim()){s.textContent="Please fill in your name, phone and email.";return}
+  var body="Name: "+f.name.value+"\nCompany: "+f.company.value+"\nPhone: "+f.phone.value+"\nEmail: "+f.email.value+"\nCountry: "+f.country.value+"\nEquipment: "+f.equipment.value+"\nNotes: "+f.notes.value;
+  s.textContent="Opening your email app with the inquiry filled in.";
+  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Dispatch inquiry from "+f.name.value)+"&body="+encodeURIComponent(body);
+});
+</script>
 </body>
 </html>
